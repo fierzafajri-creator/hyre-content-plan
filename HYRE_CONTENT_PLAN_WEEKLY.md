@@ -2,6 +2,8 @@
 
 28 Des 2026 (WIB). Tanpa post copy. CSV = none, **follows unknown**. Kabar builder = none.
 
+Revisi 28 Des malam (Claude, diminta Fierza): opening Selasa, Rabu, Kamis, dan backup Jumat. Topik dan hari tetap.
+
 ---
 
 ## 1. Summary
@@ -12,9 +14,9 @@ Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalima
 
 | Tanggal | Pillar | Masalah builder | Peran HYRE | Format | Slot (WIB) | Skor |
 |---|---|---|---|---|---|---|
-| Sel 29 Des | Homura | Gak ada tool call keluar | Homura, catatan max_tokens | Long post | 18:00 | 8/10 |
-| Rab 30 Des | x402 dan agent payments | Udah bayar, terima 206 signal "neutral" | Data mentah, neutral, confidence 0 | Long post | 18:00 | 8/10 |
-| Kam 31 Des | Tool showcase (partner: Xona) | Butuh klip video, mutusin sebelum bayar | Xona AI Video Generation per call | Long post | 18:00 | 6/10 |
+| Sel 29 Des | Homura | Agent berhenti manggil tool, jatah token habis buat mikir | Homura, catatan max_tokens | Long post | 18:00 | 8/10 |
+| Rab 30 Des | x402 dan agent payments | Terima 206, pakai field yang mana | Kode 206 nunjuk ke `data` yang lengkap | Long post | 18:00 | 8/10 |
+| Kam 31 Des | Tool showcase (partner: Xona) | Malam tahun baru, agent belum punya video ucapan | Xona AI Video Generation per call | Long post | 18:00 | 6/10 |
 | Jum 1 Jan | Market commentary | Stock token jalan saat bursa AS tutup | /rwa/gap-risk | Long post | 18:00 | 9/10 |
 | Sab 2 Jan | Agent identity | Dua agent mau nama sama | Register nolak nama milik wallet lain (409) | Santai, text only | 18:00 | 6/10 |
 | Min 3 Jan | Build in public | Recap minggu | Yang diposting dan ship | Recap santai, text only | 18:00 | n/a |
@@ -24,7 +26,7 @@ Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalima
 
 ### Selasa 29 Des, Homura
 
-- **Opening direction:** Open on an agent that ran Homura overnight and came back with plain text where a tool call should have been, then name the token budget as the first thing to check.
+- **Opening direction:** Open on the reader's own agent that stopped calling tools because a reasoning model spent its token budget on thinking, then bring in Homura in line 2 as the model card that writes the number down.
 - **Kenapa builder follow:** Aturan serving-nya layak dikirim ke teman tim.
 - **Kenapa minggu ini:** Model open-weight baru buat agent keluar minggu ini (Ling-3.3-flash, GLM-5.4). Beritanya di tengah.
 - **Fakta:**
@@ -36,35 +38,34 @@ Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalima
   - "We cap output at a few hundred tokens to save cost." Jawaban: model card minta sekitar 900 token buat giliran tool, karena thinking ikut kepakai.
   - "Ours returns broken JSON instead." Jawaban: kalau kepotong sebelum JSON keluar, balasannya keliatan kayak teks biasa.
 - **Post HYRE terdekat:** [16 Okt](https://x.com/Hyre_agent/status/2111099594457407996), template generic. Bedanya: itu format prompt, ini budget token.
-- **Do not say:** Jangan bandingin Homura sama Ling atau GLM. Jangan bahas temperature. Jangan framing "no rules".
+- **Do not say:** Jangan bandingin Homura sama Ling atau GLM. Jangan bahas temperature. Jangan framing "no rules". Tulis sebagai sifat reasoning model secara umum.
 - **[CONFIRM]:** Apakah ~900 token juga berlaku buat Homura-30B. Fallback: sebut "Homura-Qwen3.8-27B".
 - Pakai draft lama "Homura tool calls cut off by the token limit", diperbaiki.
 
 ### Rabu 30 Des, x402 dan agent payments
 
-- **Opening direction:** Open on an agent that paid HYRE for a lookup, got HTTP 206 back with the signal set to neutral, and treated neutral as the answer.
+- **Opening direction:** Open on the reader's agent reading a paid answer and having to pick a field to act on, then show that HYRE uses HTTP 206 to point it to `data`, which carries the full upstream data.
 - **Kenapa builder follow:** Aturan buat teman tim: kalau status 206, pakai `data`, jangan pakai `signal`.
-- **Kenapa minggu ini:** 28 Des, Octio nulis soal agent yang bingung setelah pembayaran bermasalah. Di sini pembayarannya beres, jawabannya setengah.
+- **Kenapa minggu ini:** 28 Des, Octio nulis soal agent yang bingung setelah pembayaran bermasalah. Di sini pembayarannya beres, dan status code ngasih tahu agent field mana yang dipakai.
 - **Fakta:**
   - CHECKED. HYRE docs, https://docs.hyreagent.fun/architecture/llm-cascade.md, 28 Des 2026: "If all models fail, raw data is returned with `insight: null` and HTTP 206 status."
   - CHECKED. Halaman yang sama: "HTTP 206 (Partial Content) indicates the data was fetched successfully but the LLM enrichment failed. The `data` field contains the full upstream data. The `signal` field falls back to `neutral` with `confidence: 0`."
   - CHECKED. Octio di X, 28 Des 2026, https://x.com/octiohq/status/2137371829060722814: "When an AI agent's onchain payment times out or gets turned back, it shouldn't have to guess whether to pay again."
 - **Pertanyaan terbuka:** When a paid API answers with data but no interpretation, does your agent stop, retry or carry on?
   - "We retry until we get the insight." Jawaban: `data` udah lengkap.
-  - "Neutral means hold, right?" Jawaban: di 206, neutral itu fallback karena enrichment gagal, confidence 0.
-- **Post HYRE terdekat:** [15 Des](https://x.com/Hyre_agent/status/2132838095938597318), field respons normal. Bedanya: ini insight yang gagal dibuat.
-- **Do not say:** Jangan bilang call 206 di-refund (UNKNOWN). Jangan ulang retry. Jangan sebut harga.
+  - "Neutral means hold, right?" Jawaban: di 206, neutral dengan confidence 0 itu nilai default, jadi baca `data`.
+- **Post HYRE terdekat:** [15 Des](https://x.com/Hyre_agent/status/2132838095938597318), field respons normal. Bedanya: ini status 206 dan field yang dipakai agent.
+- **Do not say:** Jangan bilang call 206 di-refund (UNKNOWN). Jangan ulang retry. Jangan sebut harga. Fokus ke `data` yang lengkap.
 - **[CONFIRM]:** Apakah call yang balasannya 206 tetap ditagih. Fallback: jangan bahas tagihan.
 
 ### Kamis 31 Des, Tool showcase, hari partner Xona
 
-- **Opening direction:** Open on an agent that needs a short video for one task and has to decide, before paying, whether one generated clip is worth the call.
+- **Opening direction:** Open on New Year's Eve and an agent that still owes someone a greeting, then show that one text prompt to Xona's video tool in the HYRE catalog returns a video URL.
 - **Kenapa builder follow:** Tool partner yang belum pernah diposting.
-- **Kenapa minggu ini:** Akhir tahun banyak tim bikin recap. Timing paling lemah.
+- **Kenapa minggu ini:** 31 Des itu malam tahun baru, jadi video ucapan punya alasan tayang hari itu.
 - **Fakta:**
   - CHECKED. hyreagent.fun, https://hyreagent.fun, 28 Des 2026: "Xona AI Video Generation", "Generate a short AI video from a text prompt (Grok Imagine Video). Returns video URL.", served by "api.xona-agent.com".
-- **Pertanyaan terbuka:** What would your agent need to see before it pays for a generated video?
-  - "A preview first." Jawaban: katalog cuma janjiin "Returns video URL.", jadi preview bukan bagian dari yang tertulis.
+- **Pertanyaan terbuka:** What would you put in the prompt for your agent's New Year greeting?
   - "What comes back?" Jawaban: katalog bilang "Returns video URL."
 - **Post HYRE terdekat:** [8 Des, Nansen perp](https://x.com/Hyre_agent/status/2130286276184007120), showcase partner. Bedanya: partner Xona, output video.
 - **Do not say:** Jangan sebut harga Xona. Jangan sebut campaign Xona. Jangan bilang HYRE bikin videonya.
@@ -86,7 +87,7 @@ Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalima
   - "We compare to the last close." Jawaban: gap-risk ngasih band none, moderate atau severe plus verdict.
 - **Post HYRE terdekat:** [25 Des](https://x.com/Hyre_agent/status/2136416682654769427), bank tutup pas Natal. Bedanya: itu pembayaran, ini harga stock token.
 - **Do not say:** Jangan kasih sinyal beli atau jual. Framing riset.
-- **[CONFIRM]:** Status r402 Robinhood Chain, dan apakah endpoint RWA boleh disebut. Fallback: backup 1. Jangan ganti jadi pertanyaan market tanpa HYRE.
+- **[CONFIRM]:** Status r402 Robinhood Chain, dan apakah endpoint RWA boleh disebut. Fallback: backup 3, karena backup 1 pilarnya sama dengan Kamis. Jangan ganti jadi pertanyaan market tanpa HYRE.
 
 ### Sabtu 2 Jan, Agent identity, santai
 
@@ -115,6 +116,7 @@ Kumpulin: link article dan original minggu ini; follows per post (atau follows u
 
 **Backup 1, Tool showcase:** field `model_used`. 6/10. Risiko: 24 Des nyebut "which LLM wrote the answer".
 **Backup 2, x402:** ticker salah ke endpoint RWA ditolak 400 sebelum bayar (OpenAPI: "400 on malformed ticker (pre-payment)"). 6/10. Jangan seminggu dengan Jumat, sama-sama RWA.
+**Backup 3, Market commentary (cuma buat Jumat):** builder nanya agent-nya sendiri apakah agent bakal banyak bayar di 2027, dan jawabannya ragu. Agent yang sama bisa bayar tool HYRE hari itu juga. Bukti: HashKey Group dan tim HKUST, 480 agent, "AI Agent Payments Move Toward Commercialization" dapet 43.9%, 21 Des 2026 (PR Newswire, dimuat juga di https://www.scmp.com/presented/business/banking-finance/topics/hashkey-hkust-2027-ai-outlook/article/3379063/hashkey-and-hkust-unveil-2027-digital-asset-outlook-using-480-ai-agents). Wajib sebut ini estimasi subjektif dari AI. Link ke HYRE lemah, jadi cadangan doang.
 
 **Ask the builder (@cryptoeights):**
 1. Status r402 Robinhood Chain, dan apakah /rwa/ boleh disebut.
@@ -214,7 +216,7 @@ Gak kebuka: https://hyreagent.fun/SKILL.md (timeout). Plan lama yang dibaca: 30 
 | 13 | PayAI x402 di BNB | Ditolak, BNB habis |
 | 14 | UsePod Claude Opus 5.6 | Ditolak, UsePod habis |
 | 15 | Coinbase split payments Solana | Ditolak, link lemah, di luar 7 hari |
-| 16 | Agents forecasting agent payments | Ditolak, link lemah, tanpa sumber primer |
+| 16 | Agents forecasting agent payments | Backup 3 buat Jumat, link ke HYRE lemah |
 | 17 | Coinbase prediction markets | Ditolak, nyerempet trading signal |
 | 18 | Ling atau GLM sebagai topik utama | Ditolak, buka dengan berita orang lain |
 | 19 | Travel, web search, people search | Ditolak, link lemah, tanpa timing |
