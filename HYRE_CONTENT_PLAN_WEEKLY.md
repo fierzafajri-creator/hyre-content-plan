@@ -8,7 +8,7 @@ Revisi 28 Des malam (Claude, diminta Fierza): opening Selasa, Rabu, Kamis, dan b
 
 ## 1. Summary
 
-Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalimat pertama atau kedua, berita di tengah. Ide terkuat ada di Jumat 1 Jan: bursa saham AS tutup pas Tahun Baru, stock token di Robinhood Chain tetap trading, dan HYRE punya /rwa/gap-risk buat ngecek selisihnya. Fierza perlu mutusin: endpoint RWA boleh disebut atau nggak (r402 masih [CONFIRM]), angka proof Kamis, dan hari partner Xona, karena kabar Xona minggu ini soal campaign yang ditutup.
+Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalimat pertama atau kedua, berita di tengah. Ide terkuat ada di Jumat 1 Jan: bursa saham AS tutup pas Tahun Baru, stock token di Robinhood Chain tetap trading, dan HYRE punya /rwa/gap-risk buat ngecek selisihnya. Endpoint RWA boleh disebut (Fierza, 28 Des), r402 masih [CONFIRM]. Fierza perlu mutusin: angka proof Kamis, dan hari partner Xona, karena kabar Xona minggu ini soal campaign yang ditutup.
 
 ## 2. Calendar
 
@@ -87,7 +87,7 @@ Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalima
   - "We compare to the last close." Jawaban: gap-risk ngasih band none, moderate atau severe plus verdict.
 - **Post HYRE terdekat:** [25 Des](https://x.com/Hyre_agent/status/2136416682654769427), bank tutup pas Natal. Bedanya: itu pembayaran, ini harga stock token.
 - **Do not say:** Jangan kasih sinyal beli atau jual. Framing riset.
-- **[CONFIRM]:** Status r402 Robinhood Chain, dan apakah endpoint RWA boleh disebut. Fallback: backup 3, karena backup 1 pilarnya sama dengan Kamis. Jangan ganti jadi pertanyaan market tanpa HYRE.
+- **[CONFIRM]:** Endpoint RWA boleh disebut (Fierza, 28 Des). Status r402 Robinhood Chain belum pasti, jadi jangan sebut r402 atau harga. Fallback kalau endpoint mati di hari H: backup 3, karena backup 1 pilarnya sama dengan Kamis. Jangan ganti jadi pertanyaan market tanpa HYRE.
 
 ### Sabtu 2 Jan, Agent identity, santai
 
@@ -119,7 +119,7 @@ Kumpulin: link article dan original minggu ini; follows per post (atau follows u
 **Backup 3, Market commentary (cuma buat Jumat):** builder nanya agent-nya sendiri apakah agent bakal banyak bayar di 2027, dan jawabannya ragu. Agent yang sama bisa bayar tool HYRE hari itu juga. Bukti: HashKey Group dan tim HKUST, 480 agent, "AI Agent Payments Move Toward Commercialization" dapet 43.9%, 21 Des 2026 (PR Newswire, dimuat juga di https://www.scmp.com/presented/business/banking-finance/topics/hashkey-hkust-2027-ai-outlook/article/3379063/hashkey-and-hkust-unveil-2027-digital-asset-outlook-using-480-ai-agents). Wajib sebut ini estimasi subjektif dari AI. Link ke HYRE lemah, jadi cadangan doang.
 
 **Ask the builder (@cryptoeights):**
-1. Status r402 Robinhood Chain, dan apakah /rwa/ boleh disebut.
+1. Status r402 Robinhood Chain. (/rwa/ boleh disebut, Fierza 28 Des.)
 2. Apakah Xona video masih live dan oke disebut partner.
 3. Apakah call dengan balasan 206 tetap ditagih.
 4. Apakah ~900 token berlaku buat Homura-30B.
