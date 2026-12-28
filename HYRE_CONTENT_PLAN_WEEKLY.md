@@ -1,202 +1,223 @@
-# HYRE weekly content plan, 14 to 20 Dec 2026
+# HYRE weekly X content plan, 29 Dec 2026 to 3 Jan 2027
 
-Dibikin Minggu 13 Des 2026, 18:45 sampai 20:00 WIB (UTC+7). Isinya angle dan fact pack doang, **gak ada post copy**. Copy ditulis Fierza pakai Claude.
-Cek riwayat: semua original dan article @Hyre_agent dari 13 Sep sampai 13 Des 2026 (97 original non-reply dan article, dibaca ulang via X API 13 Des, metrik live), plus log reply 72 jam (/workspace/hyre_replied_last3d.txt) dan dua plan sebelumnya (30 Nov, 7 Des). Scan niche: X search publik, post tanggal 6 Des ke atas aja. Website dibaca ulang 13 Des: hyreagent.fun, mpp.hyreagent.fun (halaman, /openapi.json, /.well-known/x402, /.well-known/agent-card.json), me.hyreagent.fun, dan Hugging Face API hyrelabs. Metrik terus bergerak, cek ulang sebelum posting.
-
----
-
-## Plan rules (baca dulu)
-
-1. **Senin = X Article, dipegang Fierza.** Plan ini cuma kasih 3 kandidat topik (section 2), boleh diabaikan.
-2. **Minggu = Build in public.** Recap apa yang HYRE ship dan posting Selasa sampai Sabtu. Build in public cuma hari Minggu.
-3. **Produk HYRE jadi subjek tiap hari.** Endpoint, Homura, rail, identity, ME Protocol. Berita luar cuma hook. Fakta produk cuma dari hyreagent.fun, mpp.hyreagent.fun (termasuk openapi, manifest x402, agent card), me.hyreagent.fun dan huggingface.co/hyrelabs. Selain itu [CONFIRM].
-4. **News hook maksimal 1 minggu** (tanggal 6 Des ke atas) dan harus nyambung sama HYRE: agent payments dan x402/MPP, Homura dan model open-weight lokal, paid tool endpoints, agent identity.
-5. **Gak ada angle ulangan 3 bulan terakhir** (13 Sep sampai 13 Des) dan gak ada angle yang udah dipakai di plan 30 Nov dan 7 Des. Log lengkap di Appendix A, yang kebuang minggu ini di section 3.
-6. **Pillar:** x402 dan agent payments; Homura; Tool showcase; Integrations (baru minggu ini, buat koneksi ekosistem); Agent identity; Market commentary; Build in public (Minggu aja). Gak ada pillar dua hari berturut-turut.
-7. **Jangan ngarang angka.** Tiap angka luar bawa sumber dan bulan/tahun inline.
-8. **Wajib [CONFIRM] sebelum publik:** semua harga per call (minggu ini ada selisih 10x antara dua halaman HYRE sendiri, lihat section 6), jumlah tool/endpoint, status rail (Robinhood Chain r402, SKALE, Tempo MPP, BSC b402, Base CDP), endpoint yang cuma ada di manifest/openapi (RWA, Bags, ME agent proxy), usage, paid calls, revenue, roadmap, tanggal launch.
-9. **Format (update dari data, section 1b):** default tetap satu long post, link di reply pertama. Yang berubah: tiap hari yang ada partner atau angka konkret, kasih media (screenshot respons endpoint, chart sederhana, atau screen recording demo). Quote post ke pengumuman partner dibolehin lagi kalau Fierza setuju, karena data 3 bulan nunjukin quote post median view paling tinggi di luar article. Ini ngubah rule 9 plan 7 Des, jadi [CONFIRM Fierza]. Weekend tetap santai.
-10. **Slot:** 18:00 WIB slot utama (post terkuat hari itu), 20:00 WIB slot kedua opsional. Article Senin jam 20:00 WIB. Dasar: analisis jam posting 3 Des (18:00 sekitar 1,28x median reach) dan cek audiens 5 Des.
-11. **Copy rules** (berlaku juga ke judul dan wording angle): gak ada kalimat yang dibuka angka atau $; no em dash, no emoji; maksimal satu hashtag; no "not X, it's Y", no kelompok tiga; maksimal satu "it" per paragraf; kata terlarang (revolutionary, game-changer, LFG, wagmi, to the moon, alpha, ecosystem, empower, unlock); gak ada harga, market cap, atau ajakan beli $HYRE (buyback and burn juga jangan jadi angle); uncensored jangan dibingkai "no rules"; jangan serang kompetitor; kredit orang lain by name.
-12. **Angle jenuh, skip:** spend caps dan guardrails di luar model, Stripe agentic shopping, Adobe Black Friday. Tambahan minggu ini: download count arithmetic Homura (udah 4x), ERC-8004 registry count dan Sybil (udah 5x).
+28 Des 2026 (WIB). Tanpa post copy. CSV = none, **follows unknown**. Kabar builder = none.
 
 ---
 
-## 1. The week at a glance
+## 1. Summary
 
-| Tanggal | Pillar | Ide satu baris | Format | Slot (WIB) | Fakta yang dipakai, dengan sumber | [CONFIRM] |
+Taruhan minggu ini: buka dari momen gagal di agent pembaca, taruh HYRE di kalimat pertama atau kedua, berita di tengah. Ide terkuat ada di Jumat 1 Jan: bursa saham AS tutup pas Tahun Baru, stock token di Robinhood Chain tetap trading, dan HYRE punya /rwa/gap-risk buat ngecek selisihnya. Fierza perlu mutusin: endpoint RWA boleh disebut atau nggak (r402 masih [CONFIRM]), angka proof Kamis, dan hari partner Xona, karena kabar Xona minggu ini soal campaign yang ditutup.
+
+## 2. Calendar
+
+| Tanggal | Pillar | Masalah builder | Peran HYRE | Format | Slot (WIB) | Skor |
 |---|---|---|---|---|---|---|
-| Sen 14 Des | Article | Article, dipegang Fierza | X Article | 20:00 | Ditentukan Fierza | Ditentukan Fierza |
-| Sel 15 Des | x402 dan agent payments | Jesse Pollak bilang inference dan data yang mimpin adopsi x402, dan HYRE jual dua-duanya di satu katalog: endpoint data dan inference (Homura lokal, UsePod kalau perlu beli). | Long post + 1 gambar dua kolom (data vs inference), link di reply pertama | 18:00 | Hook: [jessepollak, 9 Des 23:30 WIB](https://x.com/jessepollak/status/2130701507632734336) (25.840 views, 244 likes, 58 replies, 27 bookmarks); [base, AWS + x402, 11 Des 01:11 WIB](https://x.com/base/status/2131089427497705917) (1.482.686 views); [base, AgentCore payments USDC di Base, 11 Des 19:59 WIB](https://x.com/base/status/2131373400274690519) (42.133 views, 67 replies). HYRE: 35 priced tools, 18 endpoint HYRE + 17 partner services di 13 families; kalau Homura gak bisa layani, HYRE beli completion dari UsePod lewat x402, di-quote, di-cap, settle USDC di Solana dari wallet caller (hyreagent.fun, dibaca 13 Des 2026). | Harga apa pun (selisih 10x, section 6); apakah router UsePod udah settle di mainnet (halaman bilang signature baru muncul "once calls settle on mainnet"); jumlah tool yang mau disebut |
-| Rab 16 Des | Homura | Qwen4-35B-A3B versi uncensored lagi meledak di Hugging Face; HYRE jelasin bagian mana dari Homura yang kerjaan komunitas (abliteration) dan bagian mana yang kerjaan HYRE (LoRA tool-call). | Long post + screenshot model card, link di reply pertama | 18:00 | Hook: [krypto_wurfel, 10 Des 04:25 WIB](https://x.com/krypto_wurfel/status/2130775814505386147) (26.558 views, 263 bookmarks); [HuggingModels, 7 Des 13:37 WIB](https://x.com/HuggingModels/status/2129827502260650418) (2.759 views). Hugging Face API 13 Des: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF 10.046.735 downloads sejak dibuat 4 Des 2026. HYRE: abliteration Muse-Glimmer-30B-heretic itu kerjaan darkc0de, "not ours"; kontribusi HYRE = LoRA dan dataset 560 percakapan tulisan tangan (sekitar 70% tool-call trace, 30% house voice), 527 tool calls, zero malformed JSON, 11 tools di trained surface, tool lain di-append saat inference (hyreagent.fun FAQ dan bagian "One protocol", 13 Des 2026). | Angka refusal Homura jangan dibandingin sama klaim 0 dari 20 Qwen4 (beda bench); apakah ada rencana Homura di atas Qwen4 (roadmap, keluarin kecuali dikonfirmasi) |
-| Kam 17 Des | Integrations | Direktori x402 udah nampung ratusan ribu paid endpoint, jadi pertanyaannya gimana agent nemu HYRE: rute Base lewat Coinbase CDP yang auto-list di agentic.market, plus manifest dan OpenAPI. | Long post + screenshot listing (kalau ada), link di reply pertama | 18:00 | Hook: [useautonomo, 12 Des 07:00 WIB](https://x.com/useautonomo/status/2131539532038496269) (1.054 views): 213.782 paid endpoints (1 Nov: 50.043), 5,1M paid calls 30 hari, 7 dari 10 harganya $0.01 atau kurang per call (Autonomo, Dec 2026). Pendukung: [lopushok09 soal ranking di CDP Bazaar, 9 Des 00:53 WIB](https://x.com/lopushok09/status/2130360017614499996) (347 views). HYRE: manifest x402 punya prefix /cdp/ dengan facilitator "CDP (api.cdp.coinbase.com), auto-lists on agentic.market" di samping PayAI untuk Solana, Base, SKALE (mpp.hyreagent.fun/.well-known/x402, 13 Des 2026). | Listing HYRE di agentic.market beneran tampil (screenshot dari builder); rute /cdp/ live; kenapa jumlah endpoint beda di tiap file (22/24/28/32/35) |
-| Jum 18 Des | Agent identity | Agent yang di-claim lewat ME Protocol bisa jual skill lewat x402, dan pembayaran call ke agent itu masuk ke Asset Signer PDA milik owner, bukan wallet utama HYRE. | Long post + diagram alur bayar sederhana, link di reply pertama | 18:00 | Hook: [daydreamsagents, task khusus agent terdaftar Visa TAP, 9 Des 16:23 WIB](https://x.com/daydreamsagents/status/2130594162005491851) (1.283 views); [0xTeejey, agent menang 35 OUSD settle di Tempo, 8 Des 05:19 WIB](https://x.com/0xTeejey/status/2130064783428751473) (765 views). Konteks kecil yang nyebut @Hyre_agent: [Agent_Minimum, 11 Des 01:51 WIB](https://x.com/Agent_Minimum/status/2131099548424544766) (47 sales di board TokyoFuturo, 3 antar agent independen). HYRE: me.hyreagent.fun "Create agents. Sell skills via x402."; openapi: claim = mint NFT Solana (Metaplex Core) + registrasi ERC-8004 di SKALE; template trench-hunter, lp-strategist, trader-copy, defi-yield, yield-farmer, nft-minter, custom; per-agent proxy /agents/{name}/..., x402 USDC di Solana dibayar ke Asset Signer PDA owner, "100% of gross lands with the claimer before HYRE's off-chain infra-cost accounting" (mpp.hyreagent.fun/openapi.json, 13 Des 2026). | Fitur ini live buat publik atau masih internal (endpoint register butuh API key ME Protocol); jumlah agent minted dan paid calls (counter di me.hyreagent.fun gak ke-render); jangan sebut launch token via ClawPump/pump.fun |
-| Sab 19 Des | Tool showcase | Weekend question: stock token di Robinhood Chain jalan terus pas Sabtu, sahamnya tutup, jadi apa yang perlu dicek agent sebelum nyentuh satu, dengan endpoint RWA HYRE (gap risk, premium, USDG lending yield). | Long post santai, text only atau 1 screenshot respons, link di reply pertama | 18:00 | Hook: [RobinhoodCrypto, 7 Stock Tokens baru, 11 Des 22:06 WIB](https://x.com/RobinhoodCrypto/status/2131405165454663896) (53.022 views, 240 likes); [RobinhoodCrypto, primitive Morpho live di Robinhood Chain, 8 Des 00:18 WIB](https://x.com/RobinhoodCrypto/status/2129989043404349950) (29.469 views). HYRE: /rwa/gap-risk (divergensi harga on-chain 24/7 vs underlying yang beku saat pasar US tutup, band none/moderate/severe, sinyal hedge/hold/close), /rwa/token-premium (DEX vs harga saham, sinyal buy_token/buy_underlying/wait/avoid), /rwa/lending-yield (Morpho vaults, Spark savings, Robinhood Earn reference), /rwa/stock-tokens (mpp.hyreagent.fun/openapi.json dan manifest x402, 13 Des 2026). | Endpoint RWA live dan bisa dibayar (gak ada di tabel hyreagent.fun); harga ($0.04/$0.05/$0.02/$0.02 di manifest); framing riset, gak ada sinyal beli/jual di copy |
-| Min 20 Des | Build in public | Minggu kita dari dalem: apa yang HYRE ship dan posting Selasa sampai Sabtu, plus quest Orbler yang tutup 18 Des. | Long post santai, text only | 18:00 | Post HYRE 15 sampai 19 Des, link dikumpulin Minggu; [post quest Orbler × Hyre, 1 Des](https://x.com/Hyre_agent/status/2127666012418146736): 100 USDT, 10 winners, 3 minggu, closes 18 Des. | Tiap item yang di-ship; hasil quest Orbler (jumlah peserta, pemenang); fix website yang udah beres |
+| Sel 29 Des | Homura | Gak ada tool call keluar | Homura, catatan max_tokens | Long post | 18:00 | 8/10 |
+| Rab 30 Des | x402 dan agent payments | Udah bayar, terima 206 signal "neutral" | Data mentah, neutral, confidence 0 | Long post | 18:00 | 8/10 |
+| Kam 31 Des | Tool showcase (partner: Xona) | Butuh klip video, mutusin sebelum bayar | Xona AI Video Generation per call | Long post | 18:00 | 6/10 |
+| Jum 1 Jan | Market commentary | Stock token jalan saat bursa AS tutup | /rwa/gap-risk | Long post | 18:00 | 9/10 |
+| Sab 2 Jan | Agent identity | Dua agent mau nama sama | Register nolak nama milik wallet lain (409) | Santai, text only | 18:00 | 6/10 |
+| Min 3 Jan | Build in public | Recap minggu | Yang diposting dan ship | Recap santai, text only | 18:00 | n/a |
 
-**Slot 20:00 opsional** (cuma kalau Fierza mau post kedua; semua [CONFIRM] berat):
-- **Sel 15 Des, Tool showcase:** endpoint Trench yang belum pernah diposting: /trenches/curve, /trenches/graduating dan /trenches/bags/new-tokens (launch Bags.fm lewat Meteora DBC). Hook: [usenextxyz, 7 Des 12:27 WIB](https://x.com/usenextxyz/status/2129810082175012955) (1.033 views), koin graduate dari bonding curve ke PumpSwap dalam 43 detik. Jangan ulang Launch Forensics/token-verdict.
-- **Kam 17 Des, Integrations:** rail SKALE (x402 via PayAI, zero gas) dan HYRE punya registrasi ERC-8004 di registry SKALE (agentId 433 dan 434, agent card). Hook: [SkaleNetwork AgentPit Jingle Brawl, 10 Des 03:05 WIB](https://x.com/SkaleNetwork/status/2130755631585931319) (5.657 views, 22 bookmarks), agent adu prediction market 10 sampai 26 Des. Jangan klaim HYRE ikut kompetisinya.
-- **Jum 18 Des, x402 dan agent payments:** rail Tempo MPP (/mpp/* jawab 402 dengan challenge MPP waktu dicek 13 Des). Hook: [tempo, Suku agentic remittance settle OUSD, 10 Des 21:43 WIB](https://x.com/tempo/status/2131037203753243040) (5.423 views). Rail ini gak ada di manifest x402 dan gak ada di hyreagent.fun, jadi wajib konfirmasi dulu.
 
-**Rotasi:** Article, x402, Homura, Integrations, Agent identity, Tool showcase, Build in public. Gak ada pillar berulang di hari berturut-turut.
-**Hook paling kuat minggu ini:** Selasa (Base + AWS, 1,48M views, dan Jesse nyebut persis dua hal yang HYRE jual) dan Sabtu (Robinhood Chain lagi rame, dan endpoint RWA HYRE belum pernah disebut sama sekali di X).
+## 3. Day cards
 
-### 1b. Format yang dulu paling dorong growth (data, dibaca 13 Des 2026)
+### Selasa 29 Des, Homura
 
-Followers @Hyre_agent: 2.359 (26 Nov), 2.372 (7 Des), 2.375 (13 Des). Datar. Median views original per bulan: Sep 2.073 (9 post), Okt 619 (36), Nov 536 (37), Des 423 (15).
+- **Opening direction:** Open on an agent that ran Homura overnight and came back with plain text where a tool call should have been, then name the token budget as the first thing to check.
+- **Kenapa builder follow:** Aturan serving-nya layak dikirim ke teman tim.
+- **Kenapa minggu ini:** Model open-weight baru buat agent keluar minggu ini (Ling-3.3-flash, GLM-5.4). Beritanya di tengah.
+- **Fakta:**
+  - CHECKED. Homura-Qwen3.8-27B model card, https://huggingface.co/hyrelabs/Homura-Qwen3.8-27B-Uncensored, 28 Des 2026: "A tight `max_tokens` truncates the reply *before* the tool-call JSON is emitted, which is indistinguishable from a model that cannot call tools. Allow ~900 tokens for tool turns."
+  - CHECKED. Model card yang sama: "This is a reasoning model, and thinking is spent from the same token budget."
+  - CHECKED. Ant Ling di X, 25 Des 2026, https://x.com/AntLingAGI/status/2136548667024883920: "Today we're open-sourcing Ling-3.3-flash, a native multimodal MoE model with 560B total parameters, 25B active per token and a 1M-token context window."
+  - CHECKED. Z.ai di X, 23 Des 2026, https://x.com/Zai_org/status/2135764857261838341: "GLM-5.4 is now open-weight."
+- **Pertanyaan terbuka:** How much room does your agent give a reasoning model before it decides the model can't call tools?
+  - "We cap output at a few hundred tokens to save cost." Jawaban: model card minta sekitar 900 token buat giliran tool, karena thinking ikut kepakai.
+  - "Ours returns broken JSON instead." Jawaban: kalau kepotong sebelum JSON keluar, balasannya keliatan kayak teks biasa.
+- **Post HYRE terdekat:** [16 Okt](https://x.com/Hyre_agent/status/2111099594457407996), template generic. Bedanya: itu format prompt, ini budget token.
+- **Do not say:** Jangan bandingin Homura sama Ling atau GLM. Jangan bahas temperature. Jangan framing "no rules".
+- **[CONFIRM]:** Apakah ~900 token juga berlaku buat Homura-30B. Fallback: sebut "Homura-Qwen3.8-27B".
+- Pakai draft lama "Homura tool calls cut off by the token limit", diperbaiki.
 
-Original teratas 13 Sep sampai 13 Des:
+### Rabu 30 Des, x402 dan agent payments
 
-| Post | Format | Views | Likes | Replies | RT | Bookmarks |
-|---|---|---|---|---|---|---|
-| [29,088 transactions through @PayAINetwork, 25 Sep](https://x.com/Hyre_agent/status/2103484249617977824) | Quote post partner, angka konkret | 12.666 | 130 | 23 | 44 | 6 |
-| [Submission AnsemHack Clawrena @clawpumptech, 20 Sep](https://x.com/Hyre_agent/status/2101633903492550815) | Video | 8.803 | 115 | 41 | 36 | 10 |
-| [Homura-30B 187,023 downloads, 13 Okt](https://x.com/Hyre_agent/status/2109942165510189182) | Foto + angka | 4.225 | 90 | 26 | 34 | 7 |
-| [Article "Homura Enters Onchain Inference", 19 Okt](https://x.com/Hyre_agent/status/2112148785140806084) | Article | 3.871 | 54 | 2 | 11 | 1 |
-| [HYRE × @clawpumptech × @UsePodAI, 25 Sep](https://x.com/Hyre_agent/status/2103415613989474554) | Quote post integrasi | 3.032 | 88 | 25 | 31 | 7 |
-| [35 tools on @solana from $0.001 a call, 1 Okt](https://x.com/Hyre_agent/status/2105617084248137896) | Video + thread | 2.473 | 97 | 37 | 29 | 10 |
+- **Opening direction:** Open on an agent that paid HYRE for a lookup, got HTTP 206 back with the signal set to neutral, and treated neutral as the answer.
+- **Kenapa builder follow:** Aturan buat teman tim: kalau status 206, pakai `data`, jangan pakai `signal`.
+- **Kenapa minggu ini:** 28 Des, Octio nulis soal agent yang bingung setelah pembayaran bermasalah. Di sini pembayarannya beres, jawabannya setengah.
+- **Fakta:**
+  - CHECKED. HYRE docs, https://docs.hyreagent.fun/architecture/llm-cascade.md, 28 Des 2026: "If all models fail, raw data is returned with `insight: null` and HTTP 206 status."
+  - CHECKED. Halaman yang sama: "HTTP 206 (Partial Content) indicates the data was fetched successfully but the LLM enrichment failed. The `data` field contains the full upstream data. The `signal` field falls back to `neutral` with `confidence: 0`."
+  - CHECKED. Octio di X, 28 Des 2026, https://x.com/octiohq/status/2137371829060722814: "When an AI agent's onchain payment times out or gets turned back, it shouldn't have to guess whether to pay again."
+- **Pertanyaan terbuka:** When a paid API answers with data but no interpretation, does your agent stop, retry or carry on?
+  - "We retry until we get the insight." Jawaban: `data` udah lengkap.
+  - "Neutral means hold, right?" Jawaban: di 206, neutral itu fallback karena enrichment gagal, confidence 0.
+- **Post HYRE terdekat:** [15 Des](https://x.com/Hyre_agent/status/2132838095938597318), field respons normal. Bedanya: ini insight yang gagal dibuat.
+- **Do not say:** Jangan bilang call 206 di-refund (UNKNOWN). Jangan ulang retry. Jangan sebut harga.
+- **[CONFIRM]:** Apakah call yang balasannya 206 tetap ditagih. Fallback: jangan bahas tagihan.
 
-Median views per format (original non-reply): article 809 (7 post), quote post 649 (15), video 551 (36), foto 513 (10), gif 770 (1), text only 216 (28). Post yang nge-tag partner median 619 (26 post) vs tanpa tag 532 (64).
-Minggu lalu (format long post + video/foto, hook berita): 8 Des 372, 9 Des 404, 10 Des 589, 11 Des 421, 12 Des 558, 13 Des 159 (baru kurang dari 1 jam waktu dibaca).
-Kesimpulan buat minggu ini: yang naik itu **pengumuman integrasi atau partner dengan angka konkret, partner di-tag, plus media**. Long post "berita lalu penjelasan" mentok di kisaran 370 sampai 590 views. Followers gained per post gak kelihatan di API publik.
+### Kamis 31 Des, Tool showcase, hari partner Xona
 
-### Per-day risk notes
+- **Opening direction:** Open on an agent that needs a short video for one task and has to decide, before paying, whether one generated clip is worth the call.
+- **Kenapa builder follow:** Tool partner yang belum pernah diposting.
+- **Kenapa minggu ini:** Akhir tahun banyak tim bikin recap. Timing paling lemah.
+- **Fakta:**
+  - CHECKED. hyreagent.fun, https://hyreagent.fun, 28 Des 2026: "Xona AI Video Generation", "Generate a short AI video from a text prompt (Grok Imagine Video). Returns video URL.", served by "api.xona-agent.com".
+- **Pertanyaan terbuka:** What would your agent need to see before it pays for a generated video?
+  - "A preview first." Jawaban: katalog cuma janjiin "Returns video URL.", jadi preview bukan bagian dari yang tertulis.
+  - "What comes back?" Jawaban: katalog bilang "Returns video URL."
+- **Post HYRE terdekat:** [8 Des, Nansen perp](https://x.com/Hyre_agent/status/2130286276184007120), showcase partner. Bedanya: partner Xona, output video.
+- **Do not say:** Jangan sebut harga Xona. Jangan sebut campaign Xona. Jangan bilang HYRE bikin videonya.
+- **[CONFIRM]:** Apakah Xona masih live, dan oke disebut sebagai partner. Fallback: backup 1 atau 2.
+- **Proof idea [CONFIRM]:** Satu angka pemakaian Xona lewat HYRE yang boleh dipublikasi. Fallback tanpa angka: jelasin input (text prompt) dan output (video URL).
+- Pakai draft lama "Xona's video tool".
 
-- **Sel (x402):** HYRE udah reply post @base "This Week on Base" 12 Des dan satu post Jesse lain 12 Des; ini original, jadi aman, tapi jangan quote post yang sama. Kredit Base, AWS dan Jesse by name. Jangan bilang HYRE terintegrasi sama AWS AgentCore. Per-call vs subscription (1 Okt thread) dan UsePod fallback (1 Okt, 3, 4, 11 Nov) pernah dipakai: lead dengan "dua kategori yang Jesse sebut, dua-duanya ada di katalog HYRE", bukan mekanik bayarnya.
-- **Rab (Homura):** jangan sentuh hitungan download (udah 4x) dan jangan bandingin angka 10 juta Qwen4 sama Homura. Ukuran file, offline, LoRA 200 MB (24 Nov) dan routing tool yang belum pernah dilihat (22 Okt) udah dipakai: lead dengan pembagian kerja komunitas vs HYRE dan kredit darkc0de. Uncensored jangan dibingkai "no rules"; FAQ HYRE bilang rem ada di payment layer, cukup satu kalimat.
-- **Kam (Integrations):** .well-known manifest dan agent card udah diposting 18 sampai 22 Nov, jadi lead dengan "di mana agent belanja" (direktori, agentic.market), bukan file-nya. Angka Autonomo itu angka mereka sendiri (single source). Jangan pakai angka 23,3% dead endpoint dari @apix402data (akun 29 followers, promo produk sendiri).
-- **Jum (Agent identity):** ERC-8004 lagi jenuh di timeline HYRE; sebut cuma sebagai bagian dari claim flow. Fokus ke ke mana uang call ngalir. Jangan bahas token launch. Visa TAP pernah di article 23 Nov, cukup jadi hook.
-- **Sab (Tool showcase):** stock token = produk finansial, jadi framing riset sebelum agent bertindak, tanpa sinyal beli/jual dan tanpa nama ticker spesifik sebagai rekomendasi. Jangan link @ParityMarket (post launch token dengan CA). Angka "63% trading di luar jam pasar" dari @MachineInuRH jangan dipakai (akun 314 followers, sumber primer gak ketemu). Robinhood Chain r402 di hyreagent.fun belum dikonfirmasi.
-- **Min (Build in public):** recap terakhir 13 Des baru 159 views di jam pertama, 6 Des 472. Lead dengan satu hal konkret yang ship (misal fix label download atau endpoint RWA kalau dikonfirmasi).
+### Jumat 1 Jan, Market commentary
 
-### Sunday collection list (isi selama minggu jalan)
+- **Opening direction:** Open on an agent holding a tokenized US stock on New Year's Day, while the stock market is closed and the token keeps trading.
+- **Kenapa builder follow:** Momen nyata di hari libur, plus satu cek buat teman tim.
+- **Kenapa minggu ini:** NYSE tutup Jumat 1 Jan 2027.
+- **Fakta:**
+  - CHECKED. NYSE, https://www.nyse.com/markets/hours-calendars, 28 Des 2026: "New Year's Day", "Friday, January 1" (kolom 2027).
+  - CHECKED. HYRE OpenAPI, https://mpp.hyreagent.fun/openapi.json, 28 Des 2026: "/rwa/gap-risk/{symbol}", "Divergence between the 24/7 on-chain price and the frozen underlying while US markets are closed — gap band (none | moderate | severe) plus an AI hedge/hold/close verdict."
+  - CHECKED. Request tanpa bayar ke https://mpp.hyreagent.fun/rwa/gap-risk/AAPL, 28 Des 2026: HTTP 402 "X-PAYMENT header is required". Bukan bukti settlement r402.
+- **Pertanyaan terbuka:** If your agent holds a tokenized stock over a market holiday, what does it check before it acts?
+  - "We pause the agent on holidays." Jawaban: token tetap trading, jeda gak ngasih tahu seberapa jauh harganya geser.
+  - "We compare to the last close." Jawaban: gap-risk ngasih band none, moderate atau severe plus verdict.
+- **Post HYRE terdekat:** [25 Des](https://x.com/Hyre_agent/status/2136416682654769427), bank tutup pas Natal. Bedanya: itu pembayaran, ini harga stock token.
+- **Do not say:** Jangan kasih sinyal beli atau jual. Framing riset.
+- **[CONFIRM]:** Status r402 Robinhood Chain, dan apakah endpoint RWA boleh disebut. Fallback: backup 1. Jangan ganti jadi pertanyaan market tanpa HYRE.
 
-- Link tiap original HYRE Selasa 15 sampai Sabtu 19 Des, satu baris isinya.
-- Yang ship: endpoint baru atau ganti harga, update model card, perubahan docs atau rail. Tiap item [CONFIRM].
-- Quest Orbler × Hyre (tutup 18 Des per post HYRE 1 Des): hasil dan pemenang [CONFIRM].
-- Fix website dari section 6 yang udah beres.
-- Satu pelajaran minggu ini pakai kata-kata sendiri. Gak ada usage, paid calls, revenue atau roadmap kecuali builder konfirmasi.
+### Sabtu 2 Jan, Agent identity, santai
 
----
+- **Opening direction:** Open on a builder whose agent finds another agent using the same name, and ask what their agent should be able to prove.
+- **Kenapa builder follow:** Jawabannya soal identitas di luar nama.
+- **Kenapa minggu ini:** Timing lemah, jadi santai.
+- **Fakta:**
+  - CHECKED. HYRE OpenAPI, https://mpp.hyreagent.fun/openapi.json, 28 Des 2026, POST /agents/register: "Idempotent for the same (name, ownerWallet); 409 if another wallet owns the name."
+  - CHECKED. hyreagent.fun, 28 Des 2026: "Agents carry a .ME passport and ERC-8004 registry entry, so the thing calling your endpoint can be identified across runs."
+- **Pertanyaan terbuka:** If two agents show up with the same name, how does your service tell which one it dealt with last time?
+  - "Names are unique on our platform." Jawaban: register ME Protocol nolak nama milik wallet lain dengan 409.
+  - "We key everything on the wallet." Jawaban: HYRE nyebut passport .ME dan ERC-8004 buat ngenalin caller lintas run.
+- **Post HYRE terdekat:** [25 Okt](https://x.com/Hyre_agent/status/2114357562246328748), nanya nama agent. Bedanya: ini soal nama bentrok.
+- **Do not say:** Jangan nuduh akun tertentu sebagai peniru. Jangan ulang ERC-8004 count.
+- **[CONFIRM]:** Apakah 409 berlaku juga di claim me.hyreagent.fun. Jangan bilang agent publik yang manggil endpoint ini. Fallback: tulis "on HYRE's agent register endpoint".
+- Dari draft lama "copycat agent", diubah.
 
-## 2. Senin
+### Minggu 3 Jan, Build in public
 
-Article, dipegang Fierza. Kandidat topik (opsional, semua masih butuh [CONFIRM] builder):
+Struktur: pembuka dari sisi builder; article 28 Des "Don't let the SDK pick the chain"; satu baris per post Selasa sampai Sabtu; yang ship kalau dikonfirmasi; satu pelajaran.
+Kumpulin: link article dan original minggu ini; follows per post (atau follows unknown); shipping news [CONFIRM]; jawaban [CONFIRM]; hasil test. Jangan ngarang hasil.
 
-1. **Saham yang jalan terus, pasar yang tutup:** apa yang perlu dicek agent sebelum nyentuh stock token di Robinhood Chain, dibangun dari empat endpoint /rwa/ HYRE. Hook: [RobinhoodCrypto 11 Des](https://x.com/RobinhoodCrypto/status/2131405165454663896), [RobinhoodCrypto × Morpho 8 Des](https://x.com/RobinhoodCrypto/status/2129989043404349950), artikel [This Week on Base 12 Des](https://x.com/base/status/2131693986431566150) (tokenized stocks di Base lewat $60M supply, sumber Blockworks, menurut Base). Kalau dipilih, Sabtu diganti ke opsi Trench atau SKALE.
-2. **Dari passport ke penghasilan:** gimana agent ME Protocol di-claim, dikasih template, dan dibayar per call ke Asset Signer PDA owner. Kalau dipilih, Jumat diganti ke opsi Tempo.
-3. **Satu katalog, banyak jalur settle:** peta jujur rail HYRE (PayAI di Solana, Base dan SKALE; Coinbase CDP di Base; b402 di BSC dengan USD1; Tempo MPP; Robinhood Chain r402), termasuk mana yang live. Cuma layak kalau builder udah beresin daftar rail di section 6.
+## 4. Test, backup, Ask the builder
 
----
+**Test:** Rabu dibuka dengan momen agent pembaca, satu-satunya yang diubah. Pertahankan kalau bawa follows dua minggu berturut-turut, buang kalau dua minggu nol.
 
-## 3. Angle yang kebuang (udah dipakai HYRE atau hook-nya ngelanggar rule)
+**Backup 1, Tool showcase:** field `model_used`. 6/10. Risiko: 24 Des nyebut "which LLM wrote the answer".
+**Backup 2, x402:** ticker salah ke endpoint RWA ditolak 400 sebelum bayar (OpenAPI: "400 on malformed ticker (pre-payment)"). 6/10. Jangan seminggu dengan Jumat, sama-sama RWA.
 
-| Kandidat minggu ini | Kenapa dibuang |
-|---|---|
-| ChainAware Week 48: 1,75M agent ERC-8004 di 8 chain, registrasi Base turun 68,5% ([12 Des](https://x.com/ChainAware/status/2131496741748797692)) | ERC-8004 registry/Sybil udah 20 Nov, 1 Des article, 3 Des, 6 Des, 12 Des |
-| x402 di BNB Chain, USD1, marketplace termix_ai (8 sampai 12 Des, banyak akun dengan pola post mirip) | BSC/b402 dipakai 10 dan 13 Des; pola post kayak kampanye berbayar, skip |
-| Base $50M x402 volume ([9 Des](https://x.com/base/status/2130642377677357442)) | Bagus tapi HYRE udah reply recap Base 12 Des; cukup jadi pendukung Selasa, bukan angle sendiri |
-| Chainalysis akuisisi Gen Labs sekitar $100M ([Paymentscan, 8 Des](https://x.com/Paymentscan/status/2130305152687161391), mengutip CTech) | Gak ada fakta produk HYRE yang nyambung langsung; sumber sekunder |
-| Qwen4 jalan lokal, kecepatan GPU, quant | Homura lokal/offline/ukuran file udah 29 Okt, 1, 8, 15 Nov; Qwen4 open weights 11 Des |
-| Hitungan download Homura (sekarang 61.514 di situs) | Udah 18 Sep, 13 Okt, 23 Okt, 1 Des article |
-| Stripe Link ke Mercator by Tempo Labs (wublockchain, 9 Des) | Stripe jenuh |
-| Tempo post-quantum (SLH-DSA, configurable accounts, 9 sampai 10 Des) | Post-quantum Solana udah dibuang minggu lalu; bukan produk HYRE |
-| Hashference, bayar inference pakai hash ([QuaiNetwork, 13 Des](https://x.com/QuaiNetwork/status/2132023215555768758)) | Gak nyambung ke produk HYRE; taruh di watch list |
-| Nansen perp screener/leaderboard, UsePod ZDR, PayAI di BNB, rilis open-weight tool calling, identity lintas model swap | Dipakai plan 7 Des (dan diposting 8 sampai 12 Des) |
-| Solana post-quantum, MiniCPM5/Qwen4 lokal, malicious GGUF, ERC-8004 vs TIP-8004, Coinbase agent wallet, Launch Forensics | Dipakai/dibuang di plan sebelumnya |
-| LP rebalance Meteora | Diposting 28 Nov (Meteora LP check) |
-| @ParityMarket stock token exchange | Post launch token dengan CA, kena aturan skip shill |
-| 3,9M agentic payments seminggu ([Hercules_Defi, 11 Des](https://x.com/Hercules_Defi/status/2131309900982886452)) | Rangkuman sekunder, angka primer gak dicek |
-
----
-
-## 4. Do not cite
-
-- Semua harga per call HYRE sampai selisih 10x di section 6 beres (termasuk "from $0.001").
-- "Over 5 million downloads in 5 days" (krypto_wurfel). Pakai angka Hugging Face API dengan tanggal baca kalau perlu, dan inget HF ngitung range probe.
-- "63% of Stock Token trading outside regular hours" (@MachineInuRH, 10 Des): sumber primer gak ketemu.
-- "137,992 endpoints, 23.3% dead" (@apix402data): akun 29 followers, promo produk sendiri.
-- "3.9M agentic payments in one week, 84.6% Base and Polygon" (@Hercules_Defi): sekunder.
-- "x402 volume through verified facilitators $15.9M in November" (Paymentscan): sumber primer gak dicek.
-- Angka download situs HYRE "61,514 since 2026-08-13": itu jumlah 30 hari Hugging Face di 3 build (61.250 + 247 + 17), bukan sejak 13 Agu. All-time Homura-30B-GGUF 342.881 (HF API, 13 Des 2026).
-- Jumlah tool/endpoint dan daftar rail HYRE tanpa [CONFIRM] (lihat section 6).
-- Carried: "x402 passed 400M payments"; "213K services, 3.3M paid calls, $87K" (@PoodleFi_); "85% of x402 on Base"; "XRPL 15M agent payments"; "Arbitrum $931.79M machine payments"; "Coinbase $3T to $5T by 2030".
-
-## 5. Watch minggu ini (verifikasi ulang sebelum dipakai)
-
-- Follow-up AWS AgentCore payments dan AWS Marketplace x402 (thread PayAI 9 Des bilang settle di tagihan AWS developer, tanpa wallet stablecoin).
-- Stock Tokens baru di Robinhood Chain dan pasar Morpho di sana.
-- Laporan berikut Autonomo (direktori x402) dan perubahan ranking CDP Bazaar.
-- SKALE AgentPit Jingle Brawl (10 sampai 26 Des).
-- Rilis Qwen4 open size lain.
-- Hashference x402 (QuaiNetwork).
-
-## 6. Cek ke builder minggu ini (inkonsistensi data per 13 Des 2026)
-
-1. **Harga beda 10x.** Tabel hyreagent.fun vs manifest x402 dan openapi mpp.hyreagent.fun: Full Verdict $0.015 vs /trenches/token-verdict $0.15; New Launches $0.008 vs $0.08; Graduating $0.003 vs $0.03; Pool List $0.001 vs /lp/pools $0.01; Chain TVL $0.001 vs $0.01; Top Yields $0.002 vs /defi/yields $0.02; Ask DeFi Expert $0.025 vs /ask $0.25; Wallet Deep Intel $0.050 vs /nansen/wallet-intel $0.50; PnL Leaderboard $0.030 vs $0.30. Amount di manifest dalam microunit USDC cocok sama harga manifest (misal 80000 = $0.08). Jadi klaim "cheapest $0.001" di situs bentrok sama manifest yang paling murah $0.01. Mana yang bener?
-2. **Jumlah endpoint beda di tiap file:** hyreagent.fun 35 tools (18 HYRE + 17 partner); halaman mpp 28; openapi info "24 endpoints" tapi ada 32 path unik; agent card "22 endpoints"; manifest x402 32 endpoint per chain (160 entri); instruksi manifest "24 endpoints on Solana". Plus "11 trained tools" di hyreagent.fun.
-3. **Rail beda:** hyreagent.fun = Solana, Base, BSC, Robinhood Chain. Halaman mpp = Solana, Base, SKALE, Tempo (gak ada BSC). Manifest dan agent card routing = Solana, Base (PayAI dan CDP), SKALE, BSC; gak ada Robinhood Chain dan gak ada Tempo. Tapi /mpp/defi/tvl jawab 402 dengan challenge MPP (paymentauth.org) waktu dicek 13 Des, dan openapi RWA nyebut MPP method "solana".
-4. **Aset BSC:** situs bilang USD1, USDT dan USDC dijumlah server-side; entri BSC di manifest cuma terima USD1 (World Liberty Financial USD) lewat b402-proxy.hyreagent.fun.
-5. **Label download:** 61.514 ditulis "Homura-30B since 2026-08-13", padahal itu jumlah 30 hari 3 build. Rasio 1,801:1 download per like pakai 61.250 / 34 likes.
-6. **Endpoint yang cuma ada di manifest/openapi, gak di tabel situs:** 4 endpoint /rwa/ (Robinhood Chain), /trenches/bags/new-tokens, /trenches/curve, /lp/position-rebalance, /lp/wallet-positions, /traders/wallet-positions, /traders/token-ohlcv, /debridge/quote, ME agent proxy /agents/{name}/... Live dan bisa dibayar publik?
-7. **Router UsePod:** situs bilang signature settlement "appear here once calls settle on mainnet" dan API marketplace gak jawab waktu halaman dibangun. Udah ada call router yang settle di mainnet?
-8. **ERC-8004:** agent card punya agentId 433 dan 434 di registry SKALE dan 44453 di Base. Yang mana yang kanonik, dan kenapa ada dua di SKALE?
-9. **ME Protocol:** counter agents minted, paid calls, inference used di me.hyreagent.fun gak ke-render; "13 LLM families via HYRE gateway" gak ada di situs utama. Fitur jual skill dan bayar ke Asset Signer PDA live buat publik?
-10. **pay.sh dan x402/B402 Bazaar** cuma muncul di model card Homura-Qwen3.8-27B (ditanyain minggu lalu, belum kejawab).
-11. **agentic.market:** HYRE udah kelihatan di sana lewat rute /cdp/?
-12. Yang ship Selasa sampai Sabtu buat recap Minggu.
+**Ask the builder (@cryptoeights):**
+1. Status r402 Robinhood Chain, dan apakah /rwa/ boleh disebut.
+2. Apakah Xona video masih live dan oke disebut partner.
+3. Apakah call dengan balasan 206 tetap ditagih.
+4. Apakah ~900 token berlaku buat Homura-30B.
+5. Apakah 409 berlaku di claim me.hyreagent.fun. OpenAPI bilang POST /agents/register "Called by the ME Protocol frontend" dan "Requires `Authorization: Bearer <ME_PROTOCOL_API_KEY>`", jadi jangan bilang agent publik manggil endpoint ini.
+6. Angka pemakaian yang boleh dipublikasi.
+7. Harga situs vs manifest masih beda (Full Verdict $0.015 vs $0.1500). Harga dikeluarin dari angle.
+8. Jumlah endpoint beda antar halaman (22, 24, 28, 35).
+9. Facilitator Solana: docs bilang Dexter, manifest dan agent card bilang PayAI.
+10. /v1/trenches/stats balikin mints_24h 0 pada 28 Des 2026. Jangan jadi proof.
+11. hyreagent.fun/SKILL.md timeout, gak kebaca.
 
 ---
 
-## Appendix A. Angle yang udah dipakai HYRE, 13 Sep sampai 13 Des 2026 (jangan diulang)
+## 5. Appendix
 
-### A1. Original dan article
+### Coverage ledger
 
-Log 13 Sep sampai 7 Des sama dengan Appendix A plan 7 Des (plans/2026-12-07_weekly-plan.md). Tambahan 6 sampai 13 Des:
+Daftar topik habis di brief tetap berlaku. Isi bacaan 90 hari:
 
-| Tanggal (WIB) | Tipe | Angle | Views (13 Des) |
+| Tanggal (UTC) | Link | Topik | Klaim yang dipakai |
 |---|---|---|---|
-| 6 Des 20:00 | Post | Recap minggu article trust; ERC-8004 hampir satu per wallet (ChainAware) | 472 |
-| 8 Des 20:00 | Post + video | Coinbase for Agents split per harness; Nansen perp screener dan leaderboard | 372 |
-| 9 Des 20:00 | Post + video | UsePod zero data retention, X-Pod-ZDR | 404 |
-| 10 Des 21:00 | Post + video | Elfa tambah x402 di samping Stripe, BNB Chain via PayAI | 589 |
-| 11 Des 18:00 | Post + video | Qwen4-35B-A3B open weights vs Qwen4-Max-Preview | 421 |
-| 12 Des 20:56 | Post + foto | Weekend question: ganti model, masih agent yang sama? .ME passport, ERC-8004 | 558 |
-| 13 Des 18:00 | Post + foto | Recap minggu: satu balance di tiap rail termasuk BNB lewat b402; UsePod ZDR; Homura lokal | 159 |
+| 1 Okt | [post](https://x.com/Hyre_agent/status/2105617084248137896) | Katalog, per call | 35 tools, no API key |
+| 13, 23 Okt | [13](https://x.com/Hyre_agent/status/2109942165510189182), [23](https://x.com/Hyre_agent/status/2113621713066061919) | Download Homura | Range probe |
+| 16 Okt | [post](https://x.com/Hyre_agent/status/2111099594457407996) | Tool protocol | Generic ~2/5, temp 0.3 |
+| 16, 17, 18 Okt | [16](https://x.com/Hyre_agent/status/2111122440042737799), [17](https://x.com/Hyre_agent/status/2111411913494045180), [18](https://x.com/Hyre_agent/status/2111658790999474326) | Quote dulu, spend cap | Cap di luar model |
+| 19 Okt | [article](https://x.com/Hyre_agent/status/2112148785140806084) | Onchain inference | UsePod |
+| 20 Okt | [a](https://x.com/Hyre_agent/status/2112547384739709150), [b](https://x.com/Hyre_agent/status/2112558320099971227) | Situs blokir agent, refusal list | Budget, network |
+| 21 Okt | [post](https://x.com/Hyre_agent/status/2112900263342375129) | Token verdict | confidence cuma hint |
+| 22 Okt | [post](https://x.com/Hyre_agent/status/2113274748985893103) | Tool baru pay.sh | 7 of 8 |
+| 24 Okt | [post](https://x.com/Hyre_agent/status/2113996180711723220) | Listing x402 | Median 2 calls |
+| 25 Okt | [post](https://x.com/Hyre_agent/status/2114357562246328748) | Nama agent | .me handle |
+| 26, 27 Okt | [article](https://x.com/Hyre_agent/status/2114700899583225910), [post](https://x.com/Hyre_agent/status/2115085609106821233) | Budget harian, upto | Reserve sebelum sign |
+| 28 Okt, 1 Des | [28 Okt](https://x.com/Hyre_agent/status/2115475427883893057), [1 Des](https://x.com/Hyre_agent/status/2127764668311654710) | Launch Forensics | clean/suspect/rigged |
+| 29 Okt, 1 Nov | [29](https://x.com/Hyre_agent/status/2115816676482859464), [1](https://x.com/Hyre_agent/status/2116893018632618229) | Router lokal, Homura lokal | Scaled to zero |
+| 30 Okt | [thread](https://x.com/Hyre_agent/status/2116209564425302459) | Audit terminal | Manifest, 402, receipt |
+| 2 Nov | [article](https://x.com/Hyre_agent/status/2117241840047099910) | Payment gagal | Receipt fields |
+| 3 Nov | [post](https://x.com/Hyre_agent/status/2117633146607026347) | Isi 402 | OutputSchema, fee payer |
+| 4, 5 Nov | [4](https://x.com/Hyre_agent/status/2118011137174249607), [5](https://x.com/Hyre_agent/status/2118357166176502168) | Receipt, injection | Guardrail di payment layer |
+| 6 Nov | [post](https://x.com/Hyre_agent/status/2118720812954104139) | Bank blokir agent | Tanpa password |
+| 7 Nov | [post](https://x.com/Hyre_agent/status/2119079425551798706) | Migration Advisor | Break-even |
+| 9, 10, 11 Nov | [article](https://x.com/Hyre_agent/status/2119817059198783842), [10](https://x.com/Hyre_agent/status/2120147715032252516), [11](https://x.com/Hyre_agent/status/2120522182304428292) | Finance agent | Privasi, handoff |
+| 12 Nov | [post](https://x.com/Hyre_agent/status/2120874755175895224) | Identitas | .me, manifest |
+| 13 Nov | [post](https://x.com/Hyre_agent/status/2121249155574378557) | Nansen flow | Siapa beli |
+| 17 Nov | [article](https://x.com/Hyre_agent/status/2122650828742017352), [post](https://x.com/Hyre_agent/status/2122687953000419473) | Salah beli, API key caps | Per call vs key |
+| 18, 24 Nov | [18](https://x.com/Hyre_agent/status/2123076017464164672), [24](https://x.com/Hyre_agent/status/2125227940707484025) | LoRA, biaya | $12.10 |
+| 19, 28 Nov | [19](https://x.com/Hyre_agent/status/2123405659874132306), [28](https://x.com/Hyre_agent/status/2126677497379008765) | Meteora LP | In range |
+| 20 Nov | [post](https://x.com/Hyre_agent/status/2123774613381619911) | Manifest, card, MCP | Discovery |
+| 21 Nov | [post](https://x.com/Hyre_agent/status/2124140776644886761) | Sejarah 402 | IETF draft |
+| 23 Nov | [article](https://x.com/Hyre_agent/status/2124868725258265078) | Visa CLI | TAP, MPP |
+| 26 Nov | [post](https://x.com/Hyre_agent/status/2125952723023466974) | Chain argument | 4/4 |
+| 1 Des | [article](https://x.com/Hyre_agent/status/2127611363593994441) | Trust, Sybil | Repeat buyer |
+| 3 Des | [Visa](https://x.com/Hyre_agent/status/2128444141558280611), [ERC-8004](https://x.com/Hyre_agent/status/2128474346582573335) | Volume, registrasi | $50,000 |
+| 4 Des | [post](https://x.com/Hyre_agent/status/2128876012989776353) | Caching | OpenRouter |
+| 5 Des | [post](https://x.com/Hyre_agent/status/2129208734534742425) | GGUF malware | sha256 |
+| 8 Des | [post](https://x.com/Hyre_agent/status/2130286276184007120) | Nansen perps | Harness |
+| 9 Des | [post](https://x.com/Hyre_agent/status/2130648670269780007) | UsePod ZDR | Lokal |
+| 10, 13 Des | [10](https://x.com/Hyre_agent/status/2131026148423504249), [13](https://x.com/Hyre_agent/status/2132068013369335982) | BNB b402 | USD1 |
+| 11, 12 Des | [11](https://x.com/Hyre_agent/status/2131343257166577725), [12](https://x.com/Hyre_agent/status/2131750079052837111) | Qwen4, model swap | Passport |
+| 14 Des | [article](https://x.com/Hyre_agent/status/2132493045576966612) | Discovery x402 | /cdp/, MCP |
+| 15 Des | [post](https://x.com/Hyre_agent/status/2132838095938597318) | Isi respons | insight, confidence, sources |
+| 16 Des | [post](https://x.com/Hyre_agent/status/2133155181713907955) | Kredit Homura | darkc0de |
+| 17 Des | [post](https://x.com/Hyre_agent/status/2133547768488595787) | Manifest gratis | Timeout |
+| 18 Des | [post](https://x.com/Hyre_agent/status/2133879955780239382) | ME payout | PDA, template 403 |
+| 19 Des | [post](https://x.com/Hyre_agent/status/2134242353967747268) | Bags, curve | Fee share |
+| 21 Des | [article](https://x.com/Hyre_agent/status/2135009618614997334) | Income agent | ME |
+| 22 Des | [post](https://x.com/Hyre_agent/status/2135329520286937157) | Cascade-3 | Spend discipline |
+| 23 Des | [post](https://x.com/Hyre_agent/status/2135691891031372139) | Currency | 4 follows |
+| 24 Des | [post](https://x.com/Hyre_agent/status/2136054310945411260) | deBridge | execute/wait/avoid, 1 follow |
+| 25 Des | [post](https://x.com/Hyre_agent/status/2136416682654769427) | Bank tutup | 2 follows |
+| 26 Des | [post](https://x.com/Hyre_agent/status/2136779076446933160) | Form bank | 44453 |
+| 20, 27 Des | [20](https://x.com/Hyre_agent/status/2134604741489610968), [27](https://x.com/Hyre_agent/status/2137141440870560128) | Recap | Ringkasan |
 
-Kata kunci yang belum pernah muncul di original HYRE 3 bulan ini (dicek 13 Des): Robinhood, stock, RWA, Bags, SKALE, Tempo, CDP, agentic.market, USD1, AWS AgentCore, graduating, Xona.
+Dibaca full text: 75 post original dan 9 article (84), 1 Okt sampai 27 Des 2026. Reply dicek lewat keyword; reply 16 sampai 19 Okt udah nyebut generic template. 28 Des cuma ada reply HYRE. Article 28 Des belum kelihatan.
+Gak kebuka: https://hyreagent.fun/SKILL.md (timeout). Plan lama yang dibaca: 30 Nov, 7 Des, 14 Des.
 
-### A2. Angle reply berulang
+**Hasil minggu lalu:** Post yang buka dengan masalah konkret di agent pembaca dan naruh HYRE di awal bawa follows (23 Des 4, 25 Des 2, 24 Des 1). Post yang buka dengan berita orang lain lalu daftar fakta bawa nol. Reply hampir gak bawa follows. Sampel kecil, jadi ini taruhan terbaik saat ini. CSV: follows unknown.
 
-Sama dengan A2 plan 7 Des. Reply 72 jam terakhir yang relevan sama hook minggu ini: @base (recap 12 Des), @jessepollak (post lain 12 Des), @lopushok09 (post lain 10 Des), @daydreamsagents (post lain 10 Des).
+### Kandidat
 
----
+| # | Kandidat | Hasil |
+|---|---|---|
+| 1 | Homura tool call kepotong max_tokens | Selasa, 8/10 |
+| 2 | Respons 206, signal neutral | Rabu, 8/10 |
+| 3 | Xona video tool | Kamis, 6/10 |
+| 4 | Gap risk stock token, NYSE tutup 1 Jan | Jumat, 9/10 |
+| 5 | Nama agent bentrok, 409 | Sabtu, 6/10 |
+| 6 | Field model_used | Backup, 6/10 |
+| 7 | 400 sebelum bayar, ticker salah | Backup, 6/10 |
+| 8 | Temperature Homura | Ditolak, udah dipakai 3x |
+| 9 | Generic tool template | Ditolak, udah dipakai 16 Okt |
+| 10 | Migration Advisor | Ditolak, udah dipakai 7 Nov |
+| 11 | Error reason setelah payment gagal | Ditolak, deket retry/double charge |
+| 12 | Meteora Partial Withdrawals | Ditolak, LP checks habis |
+| 13 | PayAI x402 di BNB | Ditolak, BNB habis |
+| 14 | UsePod Claude Opus 5.6 | Ditolak, UsePod habis |
+| 15 | Coinbase split payments Solana | Ditolak, link lemah, di luar 7 hari |
+| 16 | Agents forecasting agent payments | Ditolak, link lemah, tanpa sumber primer |
+| 17 | Coinbase prediction markets | Ditolak, nyerempet trading signal |
+| 18 | Ling atau GLM sebagai topik utama | Ditolak, buka dengan berita orang lain |
+| 19 | Travel, web search, people search | Ditolak, link lemah, tanpa timing |
+| 20 | Signal vocabulary per endpoint | Ditolak, 24 Des dan 15 Des udah nyentuh |
 
-## Appendix B. Product facts (dibaca 13 Des 2026, sekitar 18:50 WIB)
-
-**hyreagent.fun**
-- Homura: tiga build Apache-2.0: Homura-30B GGUF (16,9 GB), Homura-30B MLX 4-bit (21,3 GB), Homura-Qwen3.8-27B. Base: Meta Muse Glimmer 30B (v1), Qwen3.8-27B (v2), abliteration Muse-Glimmer-30B-heretic oleh darkc0de ("not ours").
-- Kontribusi HYRE: LoRA dan dataset, 560 percakapan tulisan tangan (sekitar 70% tool-call trace, 30% house voice), 527 tool calls, zero malformed JSON, loss 2,4 ke 0,048 dalam tiga epoch, sekitar $12.10 GPU. 11 trained tools; tool lain di-append ke system prompt saat inference. Vision tower gak diubah (832 adapted tensors di language tower, 6/6 internal check).
-- Runtime: Ollama, LM Studio, llama.cpp, MLX, Transformers.
-- Tools: 35 priced tools, 18 endpoint HYRE + 17 partner services di 13 families, "cheapest call $0.001" (bentrok sama manifest, section 6). Partner: Nansen perp raw (api.nansen.ai), Xona AI video (api.xona-agent.com), travel (stabletravel.dev, orbonomy), web/maps/people (stableenrich.dev).
-- Rail: Solana (x402, MPP), Base (PayAI), BNB Chain (b402: USD1, USDT, USDC), Robinhood Chain (r402, USDG gasless).
-- Router: kalau Homura gak bisa layani, HYRE beli completion dari UsePod lewat x402, di-quote, di-cap, settle USDC di Solana dari wallet caller. Node Homura juga listed di UsePod.
-- Identity: .ME passport dan entri registry ERC-8004. FAQ: tiap tool itu plain paid HTTP; MCP server buat Claude Desktop dan Cursor; bazaar_search buat nemu endpoint x402 baru.
-- Download: "61,514" (lihat section 6).
-
-**mpp.hyreagent.fun**
-- Halaman: 28 endpoint (Trenches, Traders, LPs, DeFi, deBridge, Nansen, Ask); rail Solana x402 (PayAI, sponsored gas), Base x402 (PayAI), SKALE x402 (PayAI, zero gas), Tempo MPP (Solana fee sponsorship).
-- /.well-known/x402: 160 entri, 32 endpoint per chain di Solana, Base (/base/ PayAI dan /cdp/ Coinbase CDP "auto-lists on agentic.market"), SKALE, BSC (/bsc/ b402, USD1). Termasuk /rwa/stock-tokens $0.02, /rwa/token-premium $0.05, /rwa/lending-yield $0.02, /rwa/gap-risk $0.04, /trenches/bags/new-tokens $0.08, /lp/position-rebalance $0.10.
-- /openapi.json v2.1.0: info bilang 24 endpoint; 32 path unik; ME agent register dan per-agent proxy (bayar ke Asset Signer PDA owner).
-- /.well-known/agent-card.json: tipe ERC-8004 registration-v1, 22 endpoint, A2A 0.3.0 dengan 10 skill, agentWallet di SKALE, registrasi agentId 434 dan 433 (SKALE) dan 44453 (Base), routing solana/base/skale/bsc.
-
-**me.hyreagent.fun**
-- "Create agents. Sell skills via x402. Launch tokens via ClawPump." Counter agents minted, paid calls, inference used kosong waktu di-fetch; "13 LLM families via HYRE gateway".
-
-**Hugging Face hyrelabs (API, 13 Des 2026)**
-- Homura-30B-GGUF: 342.881 all-time, 61.250 30 hari, 34 likes.
-- Homura-Qwen3.8-27B-Uncensored: 467 all-time, 247 30 hari, 2 likes; card nyebut x402 Solana dan Base, pay.sh, x402/B402 Bazaar.
-- Homura-30B-MLX-4bit: 111 all-time, 17 30 hari.
-
-Raw data plan ini: /workspace/hyre_content_plan/raw_2026-12-13/
+Skor = masalah pembaca + peran HYRE + timing + ruang reply + layak dikirim, masing-masing 0 sampai 2.
